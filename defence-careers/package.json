@@ -1,0 +1,18 @@
+{
+  "name": "defence-careers",
+  "version": "1.0.0",
+  "description": "A live recruitment, rank-explorer, and forces portal for the Indian Army, Navy, Air Force, CRPF, BSF, CISF, ITBP, SSB, and Assam Rifles.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@netlify/blobs": "^11.0.1",
+    "@netlify/functions": "^6.0.0",
+    "pdf-parse": "^2.4.5"
+  }
+}

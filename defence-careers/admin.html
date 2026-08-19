@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Defence Careers</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1B2B; --navy-2:#122840; --brass:#C9A24B; --brass-2:#E4C374;
+  --paper:#EDE7D8; --paper-dim:#c9c2ad; --alert:#B0503B; --alert-2:#e2a091;
+  --go:#5C8A63; --go-2:#9fc9a4; --wait:#9C8546; --muted:#8CA0AE;
+  --line: rgba(237,231,216,0.14); --radius:3px;
+  --disp:'Oswald',sans-serif; --body:'Source Sans 3',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--navy);color:var(--paper);font-family:var(--body);line-height:1.5;}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:.02em;margin:0;text-transform:uppercase;}
+.mono{font-family:var(--mono);}
+a{color:var(--brass-2);}
+.tricolour{height:4px;width:100%;background:linear-gradient(90deg,#FF8A3D 0 33.3%,#EDE7D8 33.3% 66.6%,#3F8F5B 66.6% 100%);}
+header{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+header h1{font-size:18px;}
+header a.back{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none;}
+main{max-width:900px;margin:0 auto;padding:32px 20px 80px;}
+
+.login-box{max-width:360px;margin:80px auto;background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px;}
+.login-box h2{font-size:16px;margin-bottom:16px;}
+.login-box input{width:100%;background:var(--navy);border:1px solid var(--line);color:var(--paper);padding:11px 12px;border-radius:var(--radius);font-family:var(--body);font-size:14px;margin-bottom:12px;}
+.login-box button{width:100%;background:var(--brass);color:var(--ink,#161A14);border:none;padding:12px;border-radius:var(--radius);font-family:var(--disp);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;}
+.login-box button:hover{background:var(--brass-2);}
+.login-error{color:var(--alert-2);font-size:12.5px;margin-top:10px;display:none;}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.toolbar .count{font-family:var(--mono);font-size:12px;color:var(--muted);}
+button.primary{background:var(--brass);color:#161A14;border:none;padding:10px 16px;border-radius:var(--radius);font-family:var(--disp);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:600;}
+button.primary:hover{background:var(--brass-2);}
+button.ghost{background:none;border:1px solid var(--line);color:var(--paper-dim);padding:9px 14px;border-radius:var(--radius);font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;}
+button.ghost:hover{border-color:var(--brass);color:var(--brass-2);}
+button.danger{background:none;border:1px solid var(--alert);color:var(--alert-2);padding:8px 12px;border-radius:var(--radius);font-family:var(--mono);font-size:11px;}
+button.danger:hover{background:rgba(176,80,59,0.15);}
+
+.row{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:10px;}
+.row .rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.row .rtitle{font-size:14.5px;color:var(--paper);}
+.row .rforce{font-family:var(--mono);font-size:10.5px;color:var(--brass-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.row .rmeta{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px;}
+.row .ractions{display:flex;gap:8px;flex-shrink:0;}
+
+.form-panel{background:var(--navy-2);border:1px solid var(--brass);border-radius:var(--radius);padding:22px;margin-bottom:24px;}
+.form-panel h3{font-size:15px;color:var(--brass-2);margin-bottom:16px;text-transform:none;letter-spacing:0;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;}
+.form-grid .full{grid-column:1/-1;}
+@media (max-width:640px){.form-grid{grid-template-columns:1fr;}}
+.field label{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+.field input, .field select, .field textarea{
+  width:100%;background:var(--navy);border:1px solid var(--line);color:var(--paper);
+  padding:9px 10px;border-radius:var(--radius);font-family:var(--body);font-size:13.5px;
+}
+.field textarea{resize:vertical;min-height:44px;}
+.form-actions{display:flex;gap:10px;margin-top:18px;}
+.checkbox-field{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.checkbox-field input{width:auto;}
+.checkbox-field label{margin:0;font-family:var(--body);font-size:13px;color:var(--paper-dim);text-transform:none;letter-spacing:0;}
+.empty{color:var(--muted);text-align:center;padding:40px;border:1px dashed var(--line);border-radius:var(--radius);}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--go);color:#0B1B2B;padding:12px 18px;border-radius:var(--radius);font-family:var(--mono);font-size:12.5px;font-weight:600;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+.toast.error{background:var(--alert);color:var(--paper);}
+</style>
+</head>
+<body>
+<div class="tricolour"></div>
+<header>
+  <h1>Defence Careers — Admin</h1>
+  <a class="back" href="/index.html">← Back to site</a>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const FORCES = [
+  {id:'army', short:'Indian Army'}, {id:'navy', short:'Indian Navy'}, {id:'iaf', short:'Indian Air Force'},
+  {id:'crpf', short:'CRPF'}, {id:'bsf', short:'BSF'}, {id:'cisf', short:'CISF'},
+  {id:'itbp', short:'ITBP'}, {id:'ssb', short:'SSB'}, {id:'assamrifles', short:'Assam Rifles'},
+];
+
+let adminKey = sessionStorage.getItem('dc_admin_key') || '';
+let listings = [];
+let editingId = null; // null = not editing/adding, 'new' = adding, else id being edited
+
+function toast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(()=>{ t.className = 'toast'; }, 2600);
+}
+
+async function verifyKey(key){
+  const res = await fetch('/api/admin/verify', { headers: { 'x-admin-key': key } });
+  return res.ok;
+}
+
+async function fetchListings(){
+  const res = await fetch('/api/recruitments');
+  listings = await res.json();
+}
+
+function fieldTemplate(r){
+  r = r || {};
+  const forceOptions = FORCES.map(f=>`<option value="${f.id}" ${r.force===f.id?'selected':''}>${f.short}</option>`).join('');
+  return `
+  <div class="form-grid">
+    <div class="field full"><label>Post / recruitment name</label><input id="f_post" value="${r.post||''}" placeholder="e.g. Assistant Commandant (Group A, Direct Entry)"></div>
+    <div class="field"><label>Force</label><select id="f_force">${forceOptions}</select></div>
+    <div class="field"><label>Vacancies</label><input id="f_vacancies" value="${r.vacancies!==undefined?r.vacancies:''}" placeholder="e.g. 349 or 'To be announced'"></div>
+    <div class="field"><label>Qualification</label><input id="f_qualification" value="${r.qualification||''}" placeholder="e.g. Bachelor's degree"></div>
+    <div class="field"><label>Salary / pay level</label><input id="f_salary" value="${r.salary||''}" placeholder="e.g. Level 10 (₹56,100 – ₹1,77,500)"></div>
+    <div class="field"><label>Min age</label><input id="f_ageMin" type="number" step="0.5" value="${r.ageMin!==undefined?r.ageMin:''}"></div>
+    <div class="field"><label>Max age</label><input id="f_ageMax" type="number" step="0.5" value="${r.ageMax!==undefined?r.ageMax:''}"></div>
+    <div class="field"><label>Opens (YYYY-MM-DD)</label><input id="f_open" value="${r.open||''}" placeholder="2026-08-01"></div>
+    <div class="field"><label>Closes (YYYY-MM-DD)</label><input id="f_close" value="${r.close||''}" placeholder="2026-08-30"></div>
+    <div class="field full checkbox-field"><input type="checkbox" id="f_tbd" ${r.datesTBD?'checked':''}><label for="f_tbd">Dates not yet announced (TBD) — leave Opens/Closes blank if checked</label></div>
+    <div class="field full"><label>Notice / TBD note (optional)</label><input id="f_noticeDate" value="${r.noticeDate||''}" placeholder="e.g. Notification expected 30 Sep 2026"></div>
+    <div class="field full"><label>Exam / selection process</label><textarea id="f_exam">${r.exam||''}</textarea></div>
+    <div class="field full"><label>Selection stages</label><textarea id="f_selection">${r.selection||''}</textarea></div>
+    <div class="field"><label>Official link override (optional)</label><input id="f_officialOverride" value="${r.officialOverride||''}" placeholder="Leave blank to use the force's default portal"></div>
+    <div class="field"><label>Last verified (YYYY-MM-DD)</label><input id="f_lastVerified" value="${r.lastVerified || new Date().toISOString().slice(0,10)}"></div>
+    <div class="field full"><label>Note (optional, shown on card)</label><input id="f_note" value="${r.note||''}"></div>
+  </div>`;
+}
+
+function readForm(){
+  const tbd = document.getElementById('f_tbd').checked;
+  return {
+    post: document.getElementById('f_post').value.trim(),
+    force: document.getElementById('f_force').value,
+    vacancies: (()=>{ const v = document.getElementById('f_vacancies').value.trim(); const n = Number(v); return v!=='' && !isNaN(n) && /^-?\d+$/.test(v) ? n : v; })(),
+    qualification: document.getElementById('f_qualification').value.trim(),
+    salary: document.getElementById('f_salary').value.trim(),
+    ageMin: Number(document.getElementById('f_ageMin').value) || 0,
+    ageMax: Number(document.getElementById('f_ageMax').value) || 0,
+    open: tbd ? null : (document.getElementById('f_open').value.trim() || null),
+    close: tbd ? null : (document.getElementById('f_close').value.trim() || null),
+    datesTBD: tbd,
+    noticeDate: document.getElementById('f_noticeDate').value.trim() || undefined,
+    exam: document.getElementById('f_exam').value.trim(),
+    selection: document.getElementById('f_selection').value.trim(),
+    officialOverride: document.getElementById('f_officialOverride').value.trim() || undefined,
+    lastVerified: document.getElementById('f_lastVerified').value.trim(),
+    note: document.getElementById('f_note').value.trim() || undefined,
+  };
+}
+
+async function saveForm(){
+  const payload = readForm();
+  if (!payload.post || !payload.force){
+    toast('Post and force are required', true);
+    return;
+  }
+  try{
+    let res;
+    if (editingId === 'new'){
+      res = await fetch('/api/recruitments', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-admin-key': adminKey },
+        body: JSON.stringify(payload)
+      });
+    } else {
+      res = await fetch('/api/recruitments/' + editingId, {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json', 'x-admin-key': adminKey },
+        body: JSON.stringify(payload)
+      });
+    }
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    toast(editingId === 'new' ? 'Listing added — live now' : 'Listing updated — live now');
+    editingId = null;
+    await fetchListings();
+    renderApp();
+  }catch(e){
+    console.error(e);
+    toast('Save failed — check your connection', true);
+  }
+}
+
+async function deleteListing(id){
+  if (!confirm('Delete this listing? This cannot be undone.')) return;
+  try{
+    const res = await fetch('/api/recruitments/' + id, { method: 'DELETE', headers: { 'x-admin-key': adminKey } });
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    toast('Listing deleted');
+    await fetchListings();
+    renderApp();
+  }catch(e){
+    console.error(e);
+    toast('Delete failed — check your connection', true);
+  }
+}
+
+function forceName(id){ const f = FORCES.find(x=>x.id===id); return f ? f.short : id; }
+
+function rowHTML(r){
+  return `
+  <div class="row">
+    <div class="rhead">
+      <div>
+        <div class="rforce">${forceName(r.force)}</div>
+        <div class="rtitle">${r.post}</div>
+        <div class="rmeta">${r.datesTBD ? (r.noticeDate || 'Dates TBD') : (r.open||'?') + ' → ' + (r.close||'?')} · Verified ${r.lastVerified||'—'}</div>
+      </div>
+      <div class="ractions">
+        <button class="ghost" onclick="startEdit('${r.id}')">Edit</button>
+        <button class="danger" onclick="deleteListing('${r.id}')">Delete</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function startEdit(id){
+  editingId = id;
+  renderApp();
+  document.getElementById('formAnchor').scrollIntoView({behavior:'smooth'});
+}
+function startAdd(){
+  editingId = 'new';
+  renderApp();
+  document.getElementById('formAnchor').scrollIntoView({behavior:'smooth'});
+}
+function cancelEdit(){
+  editingId = null;
+  renderApp();
+}
+
+function renderApp(){
+  const app = document.getElementById('app');
+  const editingRecord = editingId && editingId !== 'new' ? listings.find(r=>r.id===editingId) : null;
+
+  app.innerHTML = `
+    <div class="toolbar">
+      <span class="count mono">${listings.length} live listing${listings.length!==1?'s':''}</span>
+      <button class="primary" onclick="startAdd()">+ Add recruitment</button>
+    </div>
+    <div id="formAnchor"></div>
+    ${editingId ? `
+      <div class="form-panel">
+        <h3>${editingId==='new' ? 'Add new recruitment' : 'Edit recruitment'}</h3>
+        ${fieldTemplate(editingRecord)}
+        <div class="form-actions">
+          <button class="primary" onclick="saveForm()">${editingId==='new' ? 'Publish live' : 'Save changes'}</button>
+          <button class="ghost" onclick="cancelEdit()">Cancel</button>
+        </div>
+      </div>` : ''}
+    ${listings.length ? listings.map(rowHTML).join('') : '<div class="empty">No listings yet — add the first one above.</div>'}
+  `;
+}
+
+function renderLogin(error){
+  document.getElementById('app').innerHTML = `
+    <div class="login-box">
+      <h2>Admin access</h2>
+      <input id="pwInput" type="password" placeholder="Admin key" autofocus>
+      <button onclick="attemptLogin()">Unlock</button>
+      <div class="login-error" id="loginError" style="display:${error?'block':'none'}">Incorrect key — try again.</div>
+    </div>`;
+  document.getElementById('pwInput').addEventListener('keydown', e=>{ if(e.key==='Enter') attemptLogin(); });
+}
+
+async function attemptLogin(){
+  const val = document.getElementById('pwInput').value;
+  const ok = await verifyKey(val);
+  if (ok){
+    adminKey = val;
+    sessionStorage.setItem('dc_admin_key', val);
+    await boot();
+  } else {
+    renderLogin(true);
+  }
+}
+
+async function boot(){
+  document.getElementById('app').innerHTML = `<div style="text-align:center;padding:80px 0;" class="mono">Loading…</div>`;
+  await fetchListings();
+  renderApp();
+}
+
+(async function init(){
+  if (adminKey && await verifyKey(adminKey)){
+    boot();
+  } else {
+    sessionStorage.removeItem('dc_admin_key');
+    renderLogin(false);
+  }
+})();
+</script>
+</body>
+</html>

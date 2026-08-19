@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defence Careers — Ranks, Recruitment &amp; Forces of India</title>
+<meta name="description" content="A single portal to explore India's defence and paramilitary forces, understand rank hierarchies, and track recruitment notifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --navy:#0B1B2B;
+  --navy-2:#122840;
+  --navy-3:#1B3654;
+  --olive:#5C6B45;
+  --olive-2:#727f52;
+  --brass:#C9A24B;
+  --brass-2:#E4C374;
+  --paper:#EDE7D8;
+  --paper-dim:#c9c2ad;
+  --ink:#161A14;
+  --alert:#B0503B;
+  --alert-2:#e2a091;
+  --go:#5C8A63;
+  --go-2:#9fc9a4;
+  --wait:#9C8546;
+  --muted:#8CA0AE;
+  --line: rgba(237,231,216,0.14);
+  --radius: 3px;
+  --disp: 'Oswald', sans-serif;
+  --body: 'Source Sans 3', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--navy);
+  color:var(--paper);
+  font-family:var(--body);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:600;letter-spacing:.02em;margin:0;text-transform:uppercase;}
+.mono{font-family:var(--mono);}
+::selection{background:var(--brass);color:var(--ink);}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+}
+
+/* ============ TRICOLOUR STRIP ============ */
+.tricolour{height:4px;width:100%;background:linear-gradient(90deg,#FF8A3D 0 33.3%,#EDE7D8 33.3% 66.6%,#3F8F5B 66.6% 100%);}
+
+/* ============ HEADER ============ */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,27,43,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:14px 20px;
+  display:flex;align-items:center;gap:24px;
+}
+.wordmark{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.wordmark .crest{
+  width:34px;height:34px;border:2px solid var(--brass);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:700;font-size:13px;color:var(--brass);
+  flex-shrink:0;
+}
+.wordmark .txt h1{font-size:16px;color:var(--paper);line-height:1;}
+.wordmark .txt span{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;}
+
+nav.main-nav{display:flex;gap:2px;flex:1;}
+nav.main-nav a{
+  font-family:var(--disp);font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 12px;color:var(--paper-dim);border-radius:var(--radius);
+  transition:color .15s, background .15s;
+}
+nav.main-nav a:hover{color:var(--paper);background:rgba(237,231,216,0.06);}
+nav.main-nav a.active{color:var(--ink);background:var(--brass);}
+
+.header-search{position:relative;flex-shrink:0;}
+.header-search input{
+  width:220px;background:var(--navy-2);border:1px solid var(--line);color:var(--paper);
+  font-family:var(--body);font-size:13px;padding:8px 12px 8px 30px;border-radius:var(--radius);
+}
+.header-search input::placeholder{color:var(--muted);}
+.header-search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--muted);}
+
+.nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--paper);padding:8px 10px;border-radius:var(--radius);}
+
+@media (max-width:900px){
+  nav.main-nav{
+    position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--navy);
+    flex-direction:column;padding:20px;gap:6px;transform:translateX(-100%);
+    transition:transform .2s ease;overflow-y:auto;
+  }
+  nav.main-nav.open{transform:translateX(0);}
+  nav.main-nav a{font-size:18px;padding:14px 10px;border-bottom:1px solid var(--line);}
+  .nav-toggle{display:block;}
+  .header-search{order:3;width:100%;margin-top:8px;}
+  .header-search input{width:100%;}
+  .header-inner{flex-wrap:wrap;}
+}
+
+/* ============ LAYOUT ============ */
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px;}
+.section{padding:56px 0;border-top:1px solid var(--line);}
+.section:first-child{border-top:none;}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap;}
+.section-head h2{font-size:22px;color:var(--paper);}
+.section-head .eyebrow{font-family:var(--mono);font-size:11px;color:var(--brass);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.section-head .see-all{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.05em;border-bottom:1px dotted var(--muted);padding-bottom:2px;}
+.section-head .see-all:hover{color:var(--brass-2);border-color:var(--brass-2);}
+
+/* ============ HERO ============ */
+.hero{
+  padding:64px 0 48px;position:relative;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(201,162,75,0.10), transparent 55%),
+    repeating-linear-gradient(115deg, rgba(237,231,216,0.02) 0 2px, transparent 2px 44px);
+}
+.hero .eyebrow{font-family:var(--mono);font-size:12px;color:var(--brass);letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.hero .eyebrow::before{content:"";width:26px;height:1px;background:var(--brass);}
+.hero h2{font-size:clamp(34px,6vw,60px);line-height:1.02;color:var(--paper);max-width:780px;}
+.hero h2 em{font-style:normal;color:var(--brass-2);}
+.hero p.lead{font-size:16px;color:var(--paper-dim);max-width:560px;margin-top:18px;}
+
+.hero-search{margin-top:32px;display:flex;gap:0;max-width:620px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--navy-2);}
+.hero-search input{flex:1;background:none;border:none;color:var(--paper);font-size:15px;padding:15px 16px;}
+.hero-search input::placeholder{color:var(--muted);}
+.hero-search button{background:var(--brass);color:var(--ink);border:none;padding:0 22px;font-family:var(--disp);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;}
+.hero-search button:hover{background:var(--brass-2);}
+
+.hero-stats{display:flex;gap:0;margin-top:40px;flex-wrap:wrap;border-top:1px solid var(--line);}
+.hero-stats .stat{padding:16px 28px 0 0;margin-right:28px;border-right:1px solid var(--line);}
+.hero-stats .stat:last-child{border-right:none;}
+.hero-stats .stat b{display:block;font-family:var(--mono);font-size:26px;color:var(--brass-2);}
+.hero-stats .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+
+/* ============ TICKER ============ */
+.ticker-wrap{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy-2);}
+.ticker{display:flex;gap:40px;white-space:nowrap;padding:10px 0;animation:scroll-left 32s linear infinite;width:max-content;}
+.ticker span{font-family:var(--mono);font-size:12px;color:var(--paper-dim);display:flex;align-items:center;gap:8px;}
+.ticker span b{color:var(--brass-2);}
+.ticker .dot{width:5px;height:5px;border-radius:50%;background:var(--go-2);flex-shrink:0;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ============ CARDS: SERVICE RECORD MOTIF ============ */
+.grid{display:grid;gap:16px;}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+.grid.cols-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:860px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;}}
+
+.rec-card{
+  position:relative;background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 20px 18px;transition:transform .15s ease, border-color .15s ease;
+}
+.rec-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:repeating-linear-gradient(90deg, var(--paper-dim) 0 6px, transparent 6px 12px);
+  opacity:.35;
+}
+.rec-card:hover{transform:translateY(-2px);border-color:var(--brass);}
+.rec-card .top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.rec-card .force-tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--brass-2);text-transform:uppercase;}
+.rec-card h3{font-size:17px;color:var(--paper);margin-top:6px;text-transform:none;letter-spacing:0;font-weight:600;line-height:1.25;}
+.stamp{
+  font-family:var(--disp);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  border:1.5px solid; border-radius:2px;padding:4px 8px;transform:rotate(-6deg);flex-shrink:0;white-space:nowrap;
+}
+.stamp.open{color:var(--go-2);border-color:var(--go-2);}
+.stamp.closed{color:var(--alert-2);border-color:var(--alert-2);}
+.stamp.upcoming{color:var(--wait);border-color:var(--wait);}
+
+.rec-card .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:16px;font-size:12.5px;}
+.rec-card .meta div span{display:block;color:var(--muted);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
+.rec-card .meta div b{font-family:var(--mono);font-weight:500;color:var(--paper);}
+.rec-card .foot{
+  margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);
+}
+.rec-card .foot a{font-family:var(--mono);color:var(--brass-2);letter-spacing:.04em;}
+.rec-card .foot a:hover{color:var(--brass);}
+.rec-card .punch{position:absolute;top:16px;right:-1px;width:8px;height:8px;background:var(--navy);border:1px solid var(--line);border-right:none;border-radius:50% 0 0 50%;}
+
+/* Force cards */
+.force-card{
+  background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  transition:transform .15s ease, border-color .15s ease; display:flex; flex-direction:column; gap:12px;
+}
+.force-card:hover{transform:translateY(-2px);border-color:var(--brass);}
+.force-card .badge{
+  width:46px;height:46px;border:2px solid var(--brass);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:14px;color:var(--brass-2);
+}
+.force-card h3{font-size:16px;color:var(--paper);text-transform:none;letter-spacing:0;}
+.force-card p{font-size:12.5px;color:var(--muted);margin:0;}
+.force-card .link{font-family:var(--mono);font-size:11px;color:var(--brass-2);letter-spacing:.06em;text-transform:uppercase;margin-top:auto;}
+
+/* Feature teaser cards */
+.feature-card{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative;}
+.feature-card .soon{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:9.5px;color:var(--wait);border:1px solid var(--wait);padding:2px 6px;border-radius:2px;letter-spacing:.08em;}
+.feature-card h3{font-size:14.5px;color:var(--paper);text-transform:none;letter-spacing:0;margin-bottom:6px;}
+.feature-card p{font-size:12.5px;color:var(--muted);margin:0;}
+
+/* ============ RANK EXPLORER ============ */
+.force-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:32px;}
+.force-tabs button{
+  background:var(--navy-2);border:1px solid var(--line);color:var(--paper-dim);
+  font-family:var(--disp);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+  padding:9px 14px;border-radius:var(--radius);
+}
+.force-tabs button:hover{border-color:var(--brass);color:var(--paper);}
+.force-tabs button.active{background:var(--brass);color:var(--ink);border-color:var(--brass);font-weight:600;}
+
+.ladder{position:relative;padding-left:20px;}
+.ladder::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--line);}
+.tier-row{position:relative;margin-bottom:22px;padding-left:24px;}
+.tier-row::before{
+  content:"";position:absolute;left:-25px;top:6px;width:9px;height:9px;border-radius:50%;
+  background:var(--brass);border:2px solid var(--navy);
+}
+.tier-label{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.tier-label .stars{color:var(--brass-2);font-size:14px;letter-spacing:2px;}
+.tier-label .name{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.rank-pill{
+  display:inline-flex;align-items:center;gap:8px;background:var(--navy-2);border:1px solid var(--line);
+  border-radius:var(--radius);padding:10px 14px;margin:0 8px 8px 0;font-size:13.5px;color:var(--paper);
+}
+.rank-pill:hover{border-color:var(--brass);color:var(--brass-2);}
+.rank-pill .eq{font-family:var(--mono);font-size:10.5px;color:var(--muted);}
+
+.rank-detail{
+  margin-top:28px;background:var(--navy-2);border:1px solid var(--brass);border-radius:var(--radius);
+  padding:26px;position:relative;
+}
+.rank-detail .close-x{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--muted);font-size:18px;}
+.rank-detail .close-x:hover{color:var(--paper);}
+.rank-detail h3{font-size:24px;color:var(--brass-2);text-transform:none;letter-spacing:0;}
+.rank-detail .stars-big{color:var(--brass-2);font-size:18px;letter-spacing:3px;margin:6px 0 18px;}
+.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 28px;margin-top:12px;}
+@media (max-width:700px){.detail-grid{grid-template-columns:1fr;}}
+.detail-grid .f span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.detail-grid .f p{font-size:13.5px;color:var(--paper-dim);margin:0;line-height:1.5;}
+
+/* ============ RECRUITMENT PAGE ============ */
+.rec-layout{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;}
+@media (max-width:860px){.rec-layout{grid-template-columns:1fr;}}
+.filters{background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:sticky;top:88px;}
+.filters h4{font-size:13px;color:var(--brass-2);margin-bottom:16px;letter-spacing:.06em;}
+.filter-group{margin-bottom:20px;}
+.filter-group>label{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--paper-dim);padding:4px 0;}
+.check-row input{accent-color:var(--brass);}
+.filters select, .filters input[type=number]{
+  width:100%;background:var(--navy);border:1px solid var(--line);color:var(--paper);
+  padding:8px 10px;border-radius:var(--radius);font-family:var(--body);font-size:13px;
+}
+.filters .reset-btn{width:100%;background:none;border:1px solid var(--line);color:var(--muted);padding:9px;border-radius:var(--radius);font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;margin-top:4px;}
+.filters .reset-btn:hover{border-color:var(--alert-2);color:var(--alert-2);}
+.results-count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:16px;}
+.empty-state{border:1px dashed var(--line);border-radius:var(--radius);padding:40px 20px;text-align:center;color:var(--muted);}
+.empty-state b{display:block;color:var(--paper-dim);font-family:var(--disp);font-size:16px;margin-bottom:8px;text-transform:none;letter-spacing:0;}
+
+/* ============ ABOUT / FOOTER ============ */
+.about-block p{color:var(--paper-dim);font-size:14.5px;max-width:720px;margin:0 0 16px;}
+.about-block h3{font-size:15px;color:var(--brass-2);margin:28px 0 10px;text-transform:none;letter-spacing:0;}
+.arch{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--navy-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;white-space:pre;overflow-x:auto;}
+
+.notice{background:rgba(201,162,75,0.08);border:1px solid rgba(201,162,75,0.35);border-radius:var(--radius);padding:14px 16px;font-size:12.5px;color:var(--brass-2);margin-bottom:32px;display:flex;gap:10px;align-items:flex-start;}
+.notice svg{flex-shrink:0;margin-top:2px;width:15px;height:15px;stroke:var(--brass-2);}
+
+footer{border-top:1px solid var(--line);margin-top:40px;}
+.footer-inner{max-width:1180px;margin:0 auto;padding:36px 20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted);}
+.footer-inner a{color:var(--paper-dim);}
+.footer-inner a:hover{color:var(--brass-2);}
+.footer-cols{display:flex;gap:48px;flex-wrap:wrap;}
+.footer-cols div h5{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px;}
+.footer-cols div a{display:block;padding:3px 0;font-size:12.5px;}
+
+.fade-in{animation:fadeIn .35s ease both;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<div class="tricolour"></div>
+<header class="site">
+  <div class="header-inner">
+    <a href="#/" class="wordmark">
+      <span class="crest">DC</span>
+      <span class="txt"><h1>Defence Careers</h1><span>Ranks · Recruitment · Forces</span></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#/" data-route="">Home</a>
+      <a href="#/forces" data-route="forces">Forces</a>
+      <a href="#/ranks" data-route="ranks">Rank Explorer</a>
+      <a href="#/recruitment" data-route="recruitment">Recruitment</a>
+      <a href="#/about" data-route="about">About</a>
+    </nav>
+    <div class="header-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="globalSearch" type="text" placeholder="Search recruitment, rank, force…">
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div>
+        <h5>Explore</h5>
+        <a href="#/forces">All Forces</a>
+        <a href="#/ranks">Rank Explorer</a>
+        <a href="#/recruitment">Recruitment Database</a>
+      </div>
+      <div>
+        <h5>Official Portals</h5>
+        <a href="https://joinindianarmy.nic.in" target="_blank" rel="noopener">Indian Army</a>
+        <a href="https://joinindiannavy.gov.in" target="_blank" rel="noopener">Indian Navy</a>
+        <a href="https://careerairforce.gov.in" target="_blank" rel="noopener">Indian Air Force</a>
+      </div>
+      <div>
+        <h5>Site</h5>
+        <a href="#/about">About this project</a>
+        <a href="#/about">Data &amp; sources</a>
+        <a href="/admin.html">Admin panel</a>
+      </div>
+    </div>
+    <div style="max-width:280px;">
+      Independent, unofficial reference project. Not affiliated with the Ministry of Defence or Ministry of Home Affairs. Always apply and verify through official portals.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+const FORCES = [
+  {id:'army', name:'Indian Army', short:'IA', ministry:'Ministry of Defence', badge:'★', blurb:'The land warfare service, largest of the three uniformed defence services.', official:'https://joinindianarmy.nic.in'},
+  {id:'navy', name:'Indian Navy', short:'IN', ministry:'Ministry of Defence', badge:'⚓', blurb:'The maritime service responsible for defending India\'s coastline and sea lanes.', official:'https://joinindiannavy.gov.in'},
+  {id:'iaf', name:'Indian Air Force', short:'IAF', ministry:'Ministry of Defence', badge:'✈', blurb:'The aerial warfare service securing Indian airspace and conducting air operations.', official:'https://careerairforce.gov.in'},
+  {id:'crpf', name:'CRPF', full:'Central Reserve Police Force', short:'CRPF', ministry:'Ministry of Home Affairs', badge:'🛡', blurb:'India\'s largest central armed police force, focused on internal security and law and order.', official:'https://crpf.gov.in'},
+  {id:'bsf', name:'BSF', full:'Border Security Force', short:'BSF', ministry:'Ministry of Home Affairs', badge:'🛡', blurb:'Primary border guarding force along the India–Pakistan and India–Bangladesh borders.', official:'https://bsf.gov.in'},
+  {id:'cisf', name:'CISF', full:'Central Industrial Security Force', short:'CISF', ministry:'Ministry of Home Affairs', badge:'🛡', blurb:'Provides security to airports, metros, PSUs and critical infrastructure installations.', official:'https://cisf.gov.in'},
+  {id:'itbp', name:'ITBP', full:'Indo-Tibetan Border Police', short:'ITBP', ministry:'Ministry of Home Affairs', badge:'🛡', blurb:'Guards the Indo-China border, specialising in high-altitude and mountain operations.', official:'https://itbpolice.nic.in'},
+  {id:'ssb', name:'SSB', full:'Sashastra Seema Bal', short:'SSB', ministry:'Ministry of Home Affairs', badge:'🛡', blurb:'Guards the India–Nepal and India–Bhutan borders and open frontier areas.', official:'https://ssbrectt.gov.in'},
+  {id:'assamrifles', name:'Assam Rifles', full:'Assam Rifles', short:'AR', ministry:'Ministry of Home Affairs / Army-administered', badge:'🛡', blurb:'India\'s oldest paramilitary force, guarding the India–Myanmar border under Army administrative control.', official:'https://assamrifles.gov.in'},
+];
+
+// Star-tier senior rank ladder used consistently across forces for comparison.
+// Note: for the paramilitary/CAPF forces this "star" grouping is an editorial
+// comparison device, not literal insignia — flagged clearly in the About page.
+const RANK_LADDERS = {
+  army: ['Brigadier','Major General','Lieutenant General','General (Chief of Army Staff)'],
+  navy: ['Commodore','Rear Admiral','Vice Admiral','Admiral (Chief of Naval Staff)'],
+  iaf:  ['Air Commodore','Air Vice Marshal','Air Marshal','Air Chief Marshal'],
+  crpf: ['Deputy Inspector General (DIG)','Inspector General (IG)','Additional Director General (Addl. DG)','Director General (DG)'],
+  bsf:  ['Deputy Inspector General (DIG)','Inspector General (IG)','Additional Director General (Addl. DG)','Director General (DG)'],
+  cisf: ['Deputy Inspector General (DIG)','Inspector General (IG)','Additional Director General (Addl. DG)','Director General (DG)'],
+  itbp: ['Deputy Inspector General (DIG)','Inspector General (IG)','Additional Director General (Addl. DG)','Director General (DG)'],
+  ssb:  ['Deputy Inspector General (DIG)','Inspector General (IG)','Additional Director General (Addl. DG)','Director General (DG)'],
+  assamrifles: ['Deputy Inspector General (DIG)','Inspector General (IG)','Additional Director General (Addl. DG)','Director General (Lt Gen, Indian Army)'],
+};
+
+const TIER_TEMPLATES = [
+  { // 1-star
+    stars:1,
+    payLevel:'Level 13A (≈ ₹1,31,100 – ₹2,16,900)',
+    eligibility:'Reached by promotion only — not a direct-entry rank. Typically requires 25+ years of commissioned/gazetted service and clearance of a Selection Board or Departmental Promotion Committee.',
+    ageLimit:'No fixed entry age — reached through the career ladder, usually in the late 40s to early 50s.',
+    selection:'Selection Board review of service record, courses completed, medical category and vacancy position.',
+    training:'Senior command / staff college courses (e.g. higher command courses) completed earlier in the career.',
+    responsibilities:'Commands a brigade-sized formation, a range, or independently heads a specialised wing or training establishment.',
+    promotion:'Eligible for consideration to the next star tier, subject to vacancy and further Board clearance.',
+    routes:'No direct entry — reached solely through progressive promotion from an initial officer/gazetted entry.',
+    exams:'No recruitment exam at this level; internal promotion boards only.'
+  },
+  { // 2-star
+    stars:2,
+    payLevel:'Level 14 (≈ ₹1,44,200 – ₹2,18,200)',
+    eligibility:'Promotion from the 1-star tier after further qualifying service and Selection Board clearance.',
+    ageLimit:'Typically reached in the early-to-mid 50s.',
+    selection:'Higher-level Selection Board, weighing formation command reports, integrity and vacancy.',
+    training:'Formation/zonal command exposure and higher management or strategic-studies programmes.',
+    responsibilities:'Commands a division-sized formation, or heads a zone/sector with wide operational and administrative charge.',
+    promotion:'Eligible for consideration to the 3-star tier, a smaller pool with fewer vacancies.',
+    routes:'No direct entry — reached solely through progressive promotion.',
+    exams:'No recruitment exam at this level; internal promotion boards only.'
+  },
+  { // 3-star
+    stars:3,
+    payLevel:'HAG scale (≈ ₹2,05,400, fixed)',
+    eligibility:'Promotion from the 2-star tier; a small, senior cohort with correspondingly few vacancies.',
+    ageLimit:'Typically reached in the mid-to-late 50s.',
+    selection:'Apex-level Selection Board / government approval process.',
+    training:'National-level strategic and higher-defence management courses.',
+    responsibilities:'Commands a corps-level formation or holds a zonal/frontier-level charge spanning multiple states or sectors.',
+    promotion:'A limited number go on to head the force as its chief.',
+    routes:'No direct entry — reached solely through progressive promotion.',
+    exams:'No recruitment exam at this level; internal promotion boards only.'
+  },
+  { // 4-star / chief
+    stars:4,
+    payLevel:'Apex / HAG+ scale (fixed)',
+    eligibility:'Appointed by the Government of India from among eligible 3-star officers, based on seniority and suitability.',
+    ageLimit:'Fixed tenure (commonly ~2–3 years or until superannuation, whichever is earlier).',
+    selection:'Government of India appointment on recommendation of the concerned Ministry.',
+    training:'Culmination of a full career; no further formal course requirement.',
+    responsibilities:'Head of the entire force — overall command, administration and policy direction.',
+    promotion:'Apex of the service — retirement follows completion of tenure.',
+    routes:'No direct entry — the culmination of a full career within the force.',
+    exams:'No recruitment exam; a government appointment.'
+  }
+];
+
+function buildRanks(){
+  const out = {};
+  Object.keys(RANK_LADDERS).forEach(forceId=>{
+    out[forceId] = RANK_LADDERS[forceId].map((name,i)=>{
+      const t = TIER_TEMPLATES[i];
+      return {
+        force: forceId,
+        name,
+        stars: t.stars,
+        equivalentTo: i===3 ? 'Service Chief / Force Chief' : (t.stars+'-star equivalent across sister forces'),
+        payLevel: t.payLevel,
+        eligibility: t.eligibility,
+        ageLimit: t.ageLimit,
+        selection: t.selection,
+        training: t.training,
+        responsibilities: t.responsibilities,
+        promotion: t.promotion,
+        routes: t.routes,
+        exams: t.exams,
+      };
+    });
+  });
+  return out;
+}
+const RANKS = buildRanks();
+
+// Live recruitment data, fetched from /api/recruitments (backed by Netlify
+// Blobs) on load. Populated by loadRecruitments() below.
+let RECRUITMENTS = [];
+let recruitmentsError = false;
+
+async function loadRecruitments(){
+  try{
+    const res = await fetch('/api/recruitments');
+    if (!res.ok) throw new Error('Bad response: ' + res.status);
+    RECRUITMENTS = await res.json();
+    recruitmentsError = false;
+  }catch(e){
+    console.error('Failed to load recruitments', e);
+    RECRUITMENTS = [];
+    recruitmentsError = true;
+  }
+}
+
+function statusOf(rec){
+  if (rec.statusOverride) return rec.statusOverride;
+  if (rec.datesTBD || !rec.open || !rec.close) return 'upcoming';
+  const today = new Date();
+  const o = new Date(rec.open), c = new Date(rec.close);
+  if (today < o) return 'upcoming';
+  if (today > c) return 'closed';
+  return 'open';
+}
+function fmtDate(s){
+  if (!s) return 'TBD';
+  return new Date(s).toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+}
+function fmtVacancies(v){
+  return typeof v === 'number' ? v.toLocaleString('en-IN') : v;
+}
+function forceName(id){ const f = FORCES.find(x=>x.id===id); return f ? f.name : id; }
+function starGlyph(n){ return '★'.repeat(n); }
+
+/* =========================================================
+   RENDER: shared pieces
+   ========================================================= */
+function recCardHTML(r){
+  const st = statusOf(r);
+  const stampLabel = st === 'open' ? 'Open' : st === 'closed' ? 'Closed' : 'Upcoming';
+  const officialUrl = r.officialOverride || FORCES.find(f=>f.id===r.force).official;
+  return `
+  <div class="rec-card fade-in">
+    <div class="punch"></div>
+    <div class="top-row">
+      <div>
+        <div class="force-tag">${forceName(r.force)}</div>
+        <h3>${r.post}</h3>
+      </div>
+      <div class="stamp ${st}">${stampLabel}</div>
+    </div>
+    <div class="meta">
+      <div><span>Vacancies</span><b>${fmtVacancies(r.vacancies)}</b></div>
+      <div><span>Age limit</span><b>${r.ageMin}–${r.ageMax} yrs</b></div>
+      <div><span>Qualification</span><b style="font-family:var(--body);font-size:12.5px;">${r.qualification}</b></div>
+      <div><span>Salary</span><b style="font-size:11.5px;">${r.salary}</b></div>
+      <div><span>Opens</span><b>${fmtDate(r.open)}</b></div>
+      <div><span>Closes</span><b>${fmtDate(r.close)}</b></div>
+    </div>
+    ${r.noticeDate ? `<div style="margin-top:10px;font-size:11.5px;color:var(--wait);">${r.noticeDate}</div>` : ''}
+    ${r.note ? `<div style="margin-top:6px;font-size:11.5px;color:var(--muted);">${r.note}</div>` : ''}
+    <div class="foot">
+      <span>Verified ${fmtDate(r.lastVerified)}</span>
+      <a href="${officialUrl}" target="_blank" rel="noopener">Official portal →</a>
+    </div>
+  </div>`;
+}
+
+function forceCardHTML(f){
+  return `
+  <a href="#/ranks/${f.id}" class="force-card fade-in">
+    <div class="badge">${f.badge}</div>
+    <h3>${f.name}${f.full ? '' : ''}</h3>
+    <p>${f.blurb}</p>
+    <span class="link">View ranks &amp; recruitment →</span>
+  </a>`;
+}
+
+/* =========================================================
+   PAGES
+   ========================================================= */
+function pageHome(){
+  const openRecs = RECRUITMENTS.filter(r=>statusOf(r)==='open').sort((a,b)=>new Date(a.close)-new Date(b.close));
+  const totalOpenVacancies = RECRUITMENTS.filter(r=>statusOf(r)!=='closed').reduce((s,r)=>s + (typeof r.vacancies==='number' ? r.vacancies : 0), 0);
+  const tickerItems = [...RECRUITMENTS].sort((a,b)=>new Date(a.close)-new Date(b.close)).slice(0,10);
+
+  return `
+  <section class="hero">
+    <span class="eyebrow">Independent defence careers reference</span>
+    <h2>Every force.<br>Every rank.<br><em>One clear map.</em></h2>
+    <p class="lead">Explore recruitment notifications, rank hierarchies, pay levels and eligibility across the Indian Army, Navy, Air Force and the six central paramilitary forces — in one place.</p>
+    <form class="hero-search" onsubmit="event.preventDefault(); doSearch(this.q.value);">
+      <input name="q" type="text" placeholder="Try “graduate officer entry” or “CISF constable”">
+      <button type="submit">Search</button>
+    </form>
+    <div class="hero-stats">
+      <div class="stat"><b>${FORCES.length}</b><span>Forces mapped</span></div>
+      <div class="stat"><b>${openRecs.length}</b><span>Open recruitments</span></div>
+      <div class="stat"><b>${totalOpenVacancies.toLocaleString('en-IN')}</b><span>Vacancies tracked</span></div>
+      <div class="stat"><b>36</b><span>Senior ranks profiled</span></div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      ${[...tickerItems,...tickerItems].map(r=>`<span><span class="dot"></span>${forceName(r.force)} — ${r.post} <b>${statusOf(r)==='open'?('closes '+fmtDate(r.close)):statusOf(r)==='upcoming'?('opens '+fmtDate(r.open)):'closed'}</b></span>`).join('')}
+    </div>
+  </div>
+
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;">
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Closing soon first</span><h2>Latest recruitments</h2></div>
+        <a class="see-all" href="#/recruitment">View full database →</a>
+      </div>
+      <div class="grid cols-3">
+        ${openRecs.slice(0,6).map(recCardHTML).join('') || '<p style="color:var(--muted)">No open recruitments right now.</p>'}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Nine forces, one structure</span><h2>Explore by force</h2></div>
+        <a class="see-all" href="#/forces">See all forces →</a>
+      </div>
+      <div class="grid cols-3">
+        ${FORCES.slice(0,6).map(forceCardHTML).join('')}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">From gazette entry to force chief</span><h2>Rank explorer</h2></div>
+        <a class="see-all" href="#/ranks">Open rank explorer →</a>
+      </div>
+      <div class="ladder">
+        ${[1,2,3,4].map(n=>`
+          <div class="tier-row">
+            <div class="tier-label"><span class="stars">${starGlyph(n)}</span><span class="name">${n===4?'Force Chief':n+'-Star Tier'}</span></div>
+            <div>${FORCES.map(f=>`<a href="#/ranks/${f.id}" class="rank-pill">${RANKS[f.id][n-1].name} <span class="eq">${f.short}</span></a>`).join('')}</div>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Building out next</span><h2>Coming to the platform</h2></div>
+      </div>
+      <div class="grid cols-3">
+        <div class="feature-card"><span class="soon">Coming soon</span><h3>📅 Upcoming exam calendar</h3><p>A single timeline of AFCAT, CDS, CAPF AC and SSC GD exam windows across every force.</p></div>
+        <div class="feature-card"><span class="soon">Coming soon</span><h3>📝 Eligibility checker</h3><p>Enter your age, qualification and gender to see which current notifications you qualify for.</p></div>
+        <div class="feature-card"><span class="soon">Coming soon</span><h3>💰 Salary &amp; pay calculator</h3><p>Estimate in-hand pay at any rank once allowances, HRA and posting location are factored in.</p></div>
+        <div class="feature-card"><span class="soon">Coming soon</span><h3>🔔 Recruitment alerts</h3><p>Follow specific forces or entry types and get notified the moment a new notification drops.</p></div>
+        <div class="feature-card"><span class="soon">Coming soon</span><h3>📚 Exam preparation</h3><p>Syllabus breakdowns, previous papers and a study planner tied to each recruitment route.</p></div>
+        <div class="feature-card"><span class="soon">Coming soon</span><h3>🗺️ State-wise postings</h3><p>Filter recruitment by preferred posting state or region where the notification allows it.</p></div>
+      </div>
+    </section>
+  </div>`;
+}
+
+function pageForces(){
+  return `
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;">
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Ministry of Defence &amp; Ministry of Home Affairs</span><h2>All forces</h2></div>
+      </div>
+      <div class="grid cols-3">
+        ${FORCES.map(forceCardHTML).join('')}
+      </div>
+    </section>
+  </div>`;
+}
+
+let currentRankForce = 'army';
+let currentRankDetail = null;
+
+function pageRanks(forceParam){
+  if (forceParam && RANKS[forceParam]) currentRankForce = forceParam;
+  const ranks = RANKS[currentRankForce];
+  const f = FORCES.find(x=>x.id===currentRankForce);
+
+  return `
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;">
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">Senior rank structure, 1-star and above</span><h2>Rank explorer</h2></div>
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        <div>For the paramilitary forces, the "star tier" grouping below is an editorial device used to compare seniority across forces — these forces don't carry literal star insignia the way the Army, Navy and Air Force do. Pay levels shown are indicative; always check the current Central Pay Commission matrix.</div>
+      </div>
+
+      <div class="force-tabs">
+        ${FORCES.map(x=>`<button data-force="${x.id}" class="${x.id===currentRankForce?'active':''}" onclick="navigate('ranks/${x.id}')">${x.short}</button>`).join('')}
+      </div>
+
+      <div style="margin-bottom:24px;">
+        <span class="eyebrow" style="display:block;">${f.ministry}</span>
+        <h3 style="font-size:20px;color:var(--paper);text-transform:none;letter-spacing:0;margin-top:4px;">${f.name}${f.full && f.full!==f.name ? ' — '+f.full : ''}</h3>
+      </div>
+
+      <div class="ladder">
+        ${ranks.map((r,i)=>`
+          <div class="tier-row">
+            <div class="tier-label"><span class="stars">${starGlyph(r.stars)}</span><span class="name">${r.stars===4?'Force Chief':r.stars+'-Star Tier'}</span></div>
+            <button class="rank-pill" style="border:1px solid var(--line);" onclick="showRankDetail('${currentRankForce}',${i})">${r.name}</button>
+          </div>`).join('')}
+      </div>
+
+      <div id="rankDetailSlot"></div>
+    </section>
+  </div>`;
+}
+
+function rankDetailHTML(forceId, idx){
+  const r = RANKS[forceId][idx];
+  const f = FORCES.find(x=>x.id===forceId);
+  return `
+  <div class="rank-detail fade-in">
+    <button class="close-x" onclick="document.getElementById('rankDetailSlot').innerHTML=''" aria-label="Close">✕</button>
+    <span class="eyebrow" style="display:block;">${f.name}</span>
+    <h3>${r.name}</h3>
+    <div class="stars-big">${starGlyph(r.stars)}</div>
+    <div class="detail-grid">
+      <div class="f"><span>Equivalent to</span><p>${r.equivalentTo}</p></div>
+      <div class="f"><span>Pay level</span><p>${r.payLevel}</p></div>
+      <div class="f"><span>Eligibility</span><p>${r.eligibility}</p></div>
+      <div class="f"><span>Typical age</span><p>${r.ageLimit}</p></div>
+      <div class="f"><span>Selection process</span><p>${r.selection}</p></div>
+      <div class="f"><span>Training</span><p>${r.training}</p></div>
+      <div class="f"><span>Typical responsibilities</span><p>${r.responsibilities}</p></div>
+      <div class="f"><span>Promotion path</span><p>${r.promotion}</p></div>
+      <div class="f"><span>Recruitment route</span><p>${r.routes}</p></div>
+      <div class="f"><span>Relevant exams</span><p>${r.exams}</p></div>
+    </div>
+  </div>`;
+}
+
+function showRankDetail(forceId, idx){
+  document.getElementById('rankDetailSlot').innerHTML = rankDetailHTML(forceId, idx);
+  document.getElementById('rankDetailSlot').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+let recFilters = { forces:new Set(), qualification:'', maxAge:'', status:'', q:'' };
+
+function matchesFilters(r){
+  if (recFilters.forces.size && !recFilters.forces.has(r.force)) return false;
+  if (recFilters.qualification && !r.qualification.toLowerCase().includes(recFilters.qualification.toLowerCase())) return false;
+  if (recFilters.maxAge && r.ageMin > Number(recFilters.maxAge)) return false;
+  if (recFilters.status && statusOf(r) !== recFilters.status) return false;
+  if (recFilters.q) {
+    const hay = (r.post + ' ' + forceName(r.force) + ' ' + r.qualification).toLowerCase();
+    if (!hay.includes(recFilters.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function pageRecruitment(){
+  return `
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;">
+    <section class="section">
+      <div class="section-head">
+        <div><span class="eyebrow">${RECRUITMENTS.length} listings · live database</span><h2>Recruitment database</h2></div>
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        <div>Listings are sourced from official notifications and updated through the admin panel — they aren't auto-scraped in real time, so always cross-check dates against the official portal linked on each card before applying.</div>
+      </div>
+
+      <div class="rec-layout">
+        <aside class="filters">
+          <h4>Filters</h4>
+          <div class="filter-group">
+            <label>Force</label>
+            ${FORCES.map(f=>`
+              <div class="check-row">
+                <input type="checkbox" id="ff-${f.id}" onchange="toggleForceFilter('${f.id}', this.checked)">
+                <label for="ff-${f.id}">${f.short}</label>
+              </div>`).join('')}
+          </div>
+          <div class="filter-group">
+            <label>Qualification contains</label>
+            <select onchange="setFilter('qualification', this.value)">
+              <option value="">Any</option>
+              <option value="10th">10th pass</option>
+              <option value="12th">12th pass</option>
+              <option value="graduate">Graduate</option>
+              <option value="engineering">Engineering graduate</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Max age (yrs)</label>
+            <input type="number" min="16" max="45" placeholder="e.g. 25" onchange="setFilter('maxAge', this.value)">
+          </div>
+          <div class="filter-group">
+            <label>Status</label>
+            <select onchange="setFilter('status', this.value)">
+              <option value="">All</option>
+              <option value="open">Open</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <button class="reset-btn" onclick="resetFilters()">Reset filters</button>
+        </aside>
+
+        <div>
+          <div class="results-count" id="resultsCount"></div>
+          <div class="grid cols-2" id="recResults"></div>
+        </div>
+      </div>
+    </section>
+  </div>`;
+}
+
+function renderRecResults(){
+  const results = RECRUITMENTS.filter(matchesFilters).sort((a,b)=>new Date(a.close)-new Date(b.close));
+  const countEl = document.getElementById('resultsCount');
+  const gridEl = document.getElementById('recResults');
+  if (!countEl || !gridEl) return;
+  countEl.textContent = `${results.length} recruitment${results.length!==1?'s':''} match your filters`;
+  gridEl.innerHTML = results.length
+    ? results.map(recCardHTML).join('')
+    : `<div class="empty-state"><b>No matches</b>Try widening your filters — for example, raising the max age or clearing the qualification filter.</div>`;
+}
+
+function toggleForceFilter(id, checked){
+  if (checked) recFilters.forces.add(id); else recFilters.forces.delete(id);
+  renderRecResults();
+}
+function setFilter(key, val){
+  recFilters[key] = val;
+  renderRecResults();
+}
+function resetFilters(){
+  recFilters = { forces:new Set(), qualification:'', maxAge:'', status:'', q:recFilters.q };
+  document.querySelectorAll('.filters input[type=checkbox]').forEach(c=>c.checked=false);
+  document.querySelectorAll('.filters select').forEach(s=>s.value='');
+  document.querySelectorAll('.filters input[type=number]').forEach(n=>n.value='');
+  renderRecResults();
+}
+
+function pageAbout(){
+  return `
+  <div style="max-width:1180px;margin:0 auto;padding:0 20px;">
+    <section class="section about-block">
+      <div class="section-head"><div><span class="eyebrow">Why this exists</span><h2>About this project</h2></div></div>
+      <p>Defence Careers is an independent, unofficial reference site that brings recruitment notifications, rank hierarchies and pay/eligibility information for India's uniformed defence and paramilitary forces into one consistent structure — instead of nine separate government websites, each with its own layout and vocabulary.</p>
+      <p>It is not affiliated with, endorsed by, or connected to the Ministry of Defence, the Ministry of Home Affairs, or any of the forces listed. Every recruitment card links directly to the relevant official portal, and applicants should always apply and verify details there.</p>
+
+      <h3>Data status</h3>
+      <p>Recruitment listings are stored in a live database and shown to every visitor in real time. They were seeded from verified official notifications and are kept current through the <a href="/admin.html" style="color:var(--brass-2);text-decoration:underline;">admin panel</a> — not by an automated scraper, since several official portals are session-based or change layout without notice, and an unattended scraper failing silently is worse than no data at all. Always cross-check dates on the linked official portal before applying. The rank ladder (1-star through Force Chief) reflects publicly known, general rank structures and is kept deliberately high-level; pay figures are indicative and should be checked against the current Central Pay Commission matrix.</p>
+
+      <h3>Live architecture</h3>
+      <div class="arch">Official Recruitment Sources (9 forces)
+        ↓
+Admin panel (/admin.html) — password-gated manual verification & entry
+        ↓
+Backend API — Netlify Functions  (/api/recruitments, /api/recruitments/:id)
+        ↓
+Recruitment Database — Netlify Blobs (persistent key-value store)
+        ↓
+This Frontend — static HTML/JS, fetches live data on every visit
+        ↓
+User</div>
+      <p>This is running on real, persistent infrastructure today: a Netlify Function serves the recruitment database from Netlify Blobs, every visitor's page fetches current data on load, and the admin panel writes changes straight back into that same store — no redeploy needed. A heavier stack (Java Spring Boot + PostgreSQL, or similar) would make sense at much larger scale, but for this dataset the Netlify-native approach keeps things simple to maintain.</p>
+
+      <h3>What's next</h3>
+      <p>Recruitment alerts, an eligibility checker, a pay calculator, an exam calendar and state-wise filtering are all scoped but not yet built — see the teaser cards on the home page.</p>
+    </section>
+  </div>`;
+}
+
+/* =========================================================
+   ROUTER
+   ========================================================= */
+function navigate(path){ location.hash = '#/' + path; }
+
+function render(){
+  const hash = location.hash.replace(/^#\//,'');
+  const parts = hash.split('/').filter(Boolean);
+  const route = parts[0] || '';
+  const app = document.getElementById('app');
+
+  document.querySelectorAll('nav.main-nav a').forEach(a=>{
+    a.classList.toggle('active', a.dataset.route === route);
+  });
+  document.getElementById('mainNav').classList.remove('open');
+
+  if (route === '') app.innerHTML = pageHome();
+  else if (route === 'forces') app.innerHTML = pageForces();
+  else if (route === 'ranks') app.innerHTML = pageRanks(parts[1]);
+  else if (route === 'recruitment') { app.innerHTML = pageRecruitment(); renderRecResults(); }
+  else if (route === 'about') app.innerHTML = pageAbout();
+  else app.innerHTML = `<div style="max-width:1180px;margin:0 auto;padding:80px 20px;text-align:center;"><h2 style="font-size:28px;">Page not found</h2><p style="color:var(--muted);margin-top:12px;"><a href="#/" style="color:var(--brass-2);text-decoration:underline;">Return home</a></p></div>`;
+
+  window.scrollTo({top:0});
+}
+
+function loadingScreen(){
+  return `<div style="max-width:1180px;margin:0 auto;padding:120px 20px;text-align:center;">
+    <div class="mono" style="color:var(--brass-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;">Connecting to live database…</div>
+  </div>`;
+}
+
+function errorBanner(){
+  if (!recruitmentsError) return '';
+  return `<div style="max-width:1180px;margin:16px auto 0;padding:0 20px;">
+    <div class="notice" style="border-color:rgba(176,80,59,0.4);background:rgba(176,80,59,0.08);color:var(--alert-2);">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <div>Couldn't reach the live recruitment database just now. Showing what's available — try refreshing in a moment.</div>
+    </div>
+  </div>`;
+}
+
+function doSearch(q){
+  recFilters.q = q;
+  navigate('recruitment');
+  setTimeout(()=>{ renderRecResults(); }, 30);
+}
+
+document.getElementById('globalSearch').addEventListener('keydown', (e)=>{
+  if (e.key === 'Enter') doSearch(e.target.value);
+});
+
+document.getElementById('navToggle').addEventListener('click', ()=>{
+  document.getElementById('mainNav').classList.toggle('open');
+});
+
+window.addEventListener('hashchange', render);
+
+async function init(){
+  document.getElementById('app').innerHTML = loadingScreen();
+  await loadRecruitments();
+  render();
+  const banner = errorBanner();
+  if (banner) document.getElementById('app').insertAdjacentHTML('afterbegin', banner);
+}
+init();
+</script>
+</body>
+</html>
